@@ -75,6 +75,7 @@ class EpisodeModel extends ItemStreamModel with EpisodeModelMappable {
   EpisodeStatus get status {
     return switch (location) {
       ItemLocation.filesystem => EpisodeStatus.available,
+      ItemLocation.remote => EpisodeStatus.available,
       ItemLocation.virtual =>
         (dateAired?.isBefore(DateTime.now()) == true) ? EpisodeStatus.missing : EpisodeStatus.unaired,
       _ => EpisodeStatus.missing
