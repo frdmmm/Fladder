@@ -362,7 +362,11 @@ class PlaybackModelHelper {
         return null;
       }
 
-      final mediaSource = playbackInfo.mediaSources?[newStreamModel?.versionStreamIndex ?? 0];
+      final selectedId = newStreamModel?.currentVersionStream?.id;
+      final mediaSource = playbackInfo.mediaSources?.firstWhereOrNull(
+            (source) => source.id == selectedId,
+          ) ??
+          playbackInfo.mediaSources?.firstOrNull;
 
       if (mediaSource == null) {
         return null;
